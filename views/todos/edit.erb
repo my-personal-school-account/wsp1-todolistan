@@ -1,0 +1,19 @@
+<h2>Uppdatera todo (<%= @todo['name'] %>)</h2>
+
+<form action="/todos/new" method="post">
+  <label for="tname">Todo namn</label><br>
+  <input type="text" id="tname" name="tname" value="<%= @todo['name'] %>" required><br>
+
+  <label for="desc">Beskrivning:</label><br>
+  <input type="text" id="desc" name="desc" value="<%= @todo['description'] %>"><br>
+
+  <label for="desc">Taggar:</label><br>
+  <select name="tag_ids[]" multiple>
+    <% @tags.each do |tag| %>
+      <% @selected_tags.include? tag['id'] ? attribute = "selected" : attribute = "" %>
+      <option <%=attribute%> value="<%= tag['id'] %>"><%= tag['name'] %></option>
+    <% end %>
+  </select><br>
+
+  <input type="submit" value="Lägg till">
+</form>

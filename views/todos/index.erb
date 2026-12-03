@@ -1,3 +1,14 @@
 <h2>Alla todos</h2>
 
-
+<code>
+  <ul>
+    <% @todos.each do |todo| %>
+      <li>
+        <a href="todos/<%=todo["id"]%>">
+          <%= todo["name"] %>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+  <br>
+</code>

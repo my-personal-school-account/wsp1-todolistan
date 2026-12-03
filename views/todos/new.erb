@@ -1,0 +1,18 @@
+<h2>Ny todo</h2>
+
+<form action="/todos/new" method="post">
+  <label for="tname">Todo namn</label><br>
+  <input type="text" id="tname" name="tname" required><br>
+
+  <label for="desc">Beskrivning:</label><br>
+  <input type="text" id="desc" name="desc"><br>
+
+  <label for="desc">Taggar:</label><br>
+  <select name="tag_ids[]" multiple>
+    <% @tags.each do |tag| %>
+      <option value="<%= tag['id'] %>"><%= tag['name'] %></option>
+    <% end %>
+  </select><br>
+
+  <input type="submit" value="Lägg till">
+</form>

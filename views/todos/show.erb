@@ -1,0 +1,24 @@
+<h2>Mer info om: <%= @todo["name"] %></h2>
+
+<code>
+  <ul>
+    <% desc = @todo["description"]%>
+    <% if desc != nil %>
+    <li>
+       Beskrivning:<br><br><%=desc%>
+    </li>
+    <% end %>
+    <br>
+    <li>
+    Taggar:
+    <ul>
+      <% @tags.each do |tag| %>
+      <li>
+        <%= tag["name"] %>
+      </li>
+      <% end %>
+    </ul>
+    </li>
+  </ul>
+  <br>
+</code>
