@@ -1,0 +1,20 @@
+<h2>Alla taggar</h2>
+
+<code>
+  <ul>
+    <% @tags.each do |tag| %>
+      <li>
+        <a href="tags/<%=tag["id"]%>">
+          <%= tag["name"] %>
+        </a>
+      	 <form action="/tags/<%=tag["id"]%>/delete" method="post">
+      			<input type="submit" value="Ta bort">
+      	 </form>
+      	 <form action="/tags/<%=tag["id"]%>/edit" method="get">
+      			<input type="submit" value="Ändra">
+      	</form>
+      </li>
+    <% end %>
+  </ul>
+  <br>
+</code>

@@ -20,10 +20,10 @@ db.execute('CREATE TABLE todo_tag_rel (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   todo_id INTEGER NOT NULL,
   tag_id INTEGER NOT NULL)')
-db.execute('CREATE TABLE tag_tag_rel (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  tag_parent_id INTEGER NOT NULL,
-  tag_child_id INTEGER NOT NULL)')
+# db.execute('CREATE TABLE tag_tag_rel (
+#   id INTEGER PRIMARY KEY AUTOINCREMENT,
+#   tag_parent_id INTEGER NOT NULL,
+#   tag_child_id INTEGER NOT NULL)')
 
 puts '🍎 Fyller på med data...'
 db.execute('INSERT INTO todos (name, description) VALUES ("Köp mjölk", "3 liter mellanmjölk, eko")')

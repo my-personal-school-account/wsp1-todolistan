@@ -1,0 +1,11 @@
+<h2>Ändra tag (<%= @tag['name'] %>)</h2>
+
+<form action="/tags/<%= @tag['id'] %>/edit" method="post">
+  <label for="tname">Tag namn</label><br>
+  <input type="text" id="tname" name="tname" value="<%= @tag['name'] %>" required><br>
+
+  <label for="desc">Beskrivning:</label><br>
+  <input type="text" id="desc" name="desc" value="<%= @tag['description'] %>"><br>
+
+  <input type="submit" value="Ändra">
+</form>

@@ -1,19 +1,32 @@
-<h2>Uppdatera todo (<%= @todo['name'] %>)</h2>
+<h2>Ändra todo (<%= @todo['name'] %>)</h2>
 
-<form action="/todos/new" method="post">
+<form action="/todos/<%= @todo['id'] %>/edit" method="post">
   <label for="tname">Todo namn</label><br>
   <input type="text" id="tname" name="tname" value="<%= @todo['name'] %>" required><br>
 
   <label for="desc">Beskrivning:</label><br>
   <input type="text" id="desc" name="desc" value="<%= @todo['description'] %>"><br>
 
-  <label for="desc">Taggar:</label><br>
-  <select name="tag_ids[]" multiple>
-    <% @tags.each do |tag| %>
-      <% @selected_tags.include? tag['id'] ? attribute = "selected" : attribute = "" %>
-      <option <%=attribute%> value="<%= tag['id'] %>"><%= tag['name'] %></option>
-    <% end %>
-  </select><br>
+  <% unless @selected_tags.empty? %>
+    <label for="desc">Taggar att ta bort:</label><br>
+    <select name="delete_tag_ids[]" multiple>
+      <% @tags.each do |tag| %>
+        <% if @selected_tags.include? tag["id"] %> 
+          <option value="<%= tag['id'] %>"><%= tag['name'] %> </option>
+        <% end %>
+      <% end %>
+    </select><br>
+  <% end %>
+  <% unless @selected_tags.length == @tags.length %>
+    <label for="desc">Taggar att lägga till:</label><br>
+    <select name="add_tag_ids[]" multiple>
+      <% @tags.each do |tag| %>
+        <% unless @selected_tags.include? tag["id"] %> 
+          <option value="<%= tag['id'] %>"><%= tag['name'] %> </option>
+        <% end %>
+      <% end %>
+    </select><br>
+  <% end %>
 
-  <input type="submit" value="Lägg till">
+  <input type="submit" value="Ändra">
 </form>

@@ -7,6 +7,12 @@
         <a href="todos/<%=todo["id"]%>">
           <%= todo["name"] %>
         </a>
+      	 <form action="/todos/<%=todo["id"]%>/delete" method="post">
+      			<input type="submit" value="Ta bort">
+      	</form>
+      	 <form action="/todos/<%=todo["id"]%>/edit" method="get">
+      			<input type="submit" value="Ändra">
+      	</form>
       </li>
     <% end %>
   </ul>

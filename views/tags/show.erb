@@ -1,0 +1,33 @@
+<h2>Mer info om: <%= @tag["name"] %></h2>
+
+<code>
+  <ul>
+    <% desc = @tag["description"]%>
+    <% if desc != nil && desc != "" %>
+      <li>
+         Beskrivning:<br><br><%=desc%>
+      </li>
+    <% end %>
+    <br>
+    <% unless @todos.empty? %>
+      <li>
+      Todos:
+        <ul>
+          <% @todos.each do |todo| %>
+          <li>
+            <a href="/todos/<%=todo["id"]%>">
+              <%= todo["name"] %>
+            </a>
+          </li>
+          <% end %>
+        </ul>
+      </li>
+    <% end %>
+  </ul>
+  <form action="/tags/<%=@tag["id"]%>/edit" method="get">
+    <input type="submit" value="Ändra">
+  </form>
+  <form action="/tags/<%=@tag["id"]%>/delete" method="post">
+    <input type="submit" value="Ta bort">
+  </form>
+</code>

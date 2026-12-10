@@ -3,22 +3,30 @@
 <code>
   <ul>
     <% desc = @todo["description"]%>
-    <% if desc != nil %>
+    <% if desc != nil && desc != "" %>
     <li>
        Beskrivning:<br><br><%=desc%>
     </li>
     <% end %>
     <br>
+    <% unless @tags.empty? %>
     <li>
-    Taggar:
-    <ul>
-      <% @tags.each do |tag| %>
-      <li>
-        <%= tag["name"] %>
-      </li>
-      <% end %>
-    </ul>
+      Taggar:
+      <ul>
+        <% @tags.each do |tag| %>
+        <li>
+          <%= tag["name"] %>
+        </li>
+        <% end %>
+      </ul>
     </li>
+    <br>
+    <% end %>
   </ul>
-  <br>
+  <form action="/todos/<%=@todo["id"]%>/edit" method="get">
+    <input type="submit" value="Ändra">
+  </form>
+  <form action="/todos/<%=@todo["id"]%>/delete" method="post">
+    <input type="submit" value="Ta bort">
+  </form>
 </code>
